@@ -170,7 +170,7 @@ class ApiTemplateData extends ApiBase {
 					continue;
 				}
 
-				// Fandom change - begin - IW-2730: Provide custom hook to allow extensions to fetch default params
+				// Fandom - start: IW-2730 Provide custom hook to allow extensions to fetch default params
 				$page = $this->wikiPageFactory->newFromTitle( $pageInfo['title'] );
 				$hookParams = null;
 
@@ -180,7 +180,7 @@ class ApiTemplateData extends ApiBase {
 				}
 
 				$content = $page->getContent();
-				// Fandom change - end
+				// Fandom - end
 				if ( !$content ) {
 					continue;
 				}

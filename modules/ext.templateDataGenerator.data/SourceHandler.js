@@ -27,9 +27,9 @@ function SourceHandler( config ) {
 
 	// Config
 	this.setParentPage( config.parentPage );
-	// Fandom change - begin - UGC-4495 - Make Template be recognized for getting template data
+	// Fandom - start: UGC-4495 Make Template be recognized for getting template data
 	this.setPageSubLevel( config.parentPage.includes('Template') ? true : config.isPageSubLevel );
-	// Fandom change - end
+	// Fandom - end
 	this.setFullPageName( config.fullPageName );
 }
 
@@ -61,13 +61,13 @@ SourceHandler.prototype.getApi = function ( page, getTemplateData ) {
 			indexpageids: '1'
 		} );
 	}
-	// Fandom change - begin - UGC-4495 - Make Template use params from API
+	// Fandom - start: UGC-4495 Make Template use params from API
 	if ( type === 'templatedata' ) {
 		config = $.extend( baseConfig, {
 			includeMissingTitles: true
 		} );
 	}
-	// Fandom change - end
+	// Fandom - end
 
 	// Cache
 	if ( !this.apiCache[ page ] || !this.apiCache[ page ][ type ] ) {
@@ -135,7 +135,7 @@ SourceHandler.prototype.getParametersFromTemplateSource = function ( wikitext ) 
 			this.templateSourceCodePromise = $.Deferred().resolve( params );
 		} else if ( this.isPageSubLevel() && this.getParentPage() ) {
 			// Get the content of the parent
-			// Fandom change - begin - UGC-4495 - Make Template use params from API
+			// Fandom - start: UGC-4495 Make Template use params from API
 			this.templateSourceCodePromise = this.getApi( this.getParentPage(), wikitext.includes('<infobox>') ).then(
 				( resp ) => {
 					let pageContent = '';
@@ -151,7 +151,7 @@ SourceHandler.prototype.getParametersFromTemplateSource = function ( wikitext ) 
 					) {
 						pageContent = resp.query.pages[ resp.query.pageids[ 0 ] ].revisions[ 0 ][ '*' ];
 					}
-					// Fandom change - end
+					// Fandom - end
 					return this.extractParametersFromTemplateCode( pageContent );
 				},
 				// Resolve an empty parameters array
