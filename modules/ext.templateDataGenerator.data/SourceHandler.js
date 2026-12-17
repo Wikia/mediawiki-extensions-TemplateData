@@ -137,21 +137,23 @@ SourceHandler.prototype.getParametersFromTemplateSource = function ( wikitext ) 
 			// Get the content of the parent
 			// Fandom - start: UGC-4495 Make Template use params from API
 			this.templateSourceCodePromise = this.getApi( this.getParentPage(), wikitext.includes('<infobox>') ).then(
+			// Fandom - end
 				( resp ) => {
 					let pageContent = '';
 
 					// Verify that we have a sane response from the API.
 					// This is particularly important for unit tests, since the
 					// requested page from the API is the Qunit module and has no content
+					// Fandom - start: UGC-4495 Make Template use params from API
 					if ( resp.pages && Object.values(resp.pages).length ) {
 						return Object.keys(Object.values(resp.pages)[0].params);
 					} else if (
+					// Fandom - end
 						resp.query.pages[ resp.query.pageids[ 0 ] ].revisions &&
 						resp.query.pages[ resp.query.pageids[ 0 ] ].revisions[ 0 ]
 					) {
 						pageContent = resp.query.pages[ resp.query.pageids[ 0 ] ].revisions[ 0 ][ '*' ];
 					}
-					// Fandom - end
 					return this.extractParametersFromTemplateCode( pageContent );
 				},
 				// Resolve an empty parameters array
